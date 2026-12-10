@@ -1,0 +1,6 @@
+﻿backend/.env
+backend/permitflow.db
+backend/backups/
+backend/__pycache__/
+.venv/
+venv/

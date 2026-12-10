@@ -1,0 +1,55 @@
+﻿services:
+  - type: web
+    name: permitflow
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    disk:
+      name: permitflow-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PERMITFLOW_DB_PATH
+        value: /var/data/permitflow.db
+      - key: PERMITFLOW_ADMIN_USERNAME
+        sync: false
+      - key: PERMITFLOW_ADMIN_PASSWORD
+        sync: false
+      - key: PERMITFLOW_SECRET_KEY
+        generateValue: true
+      - key: PERMITFLOW_COOKIE_SECURE
+        value: "true"
+      - key: PERMITFLOW_PUBLIC_URL
+        sync: false
+      - key: PERMITFLOW_SMTP_HOST
+        sync: false
+      - key: PERMITFLOW_SMTP_PORT
+        value: "587"
+      - key: PERMITFLOW_SMTP_STARTTLS
+        value: "true"
+      - key: PERMITFLOW_SMTP_USERNAME
+        sync: false
+      - key: PERMITFLOW_SMTP_PASSWORD
+        sync: false
+      - key: PERMITFLOW_FROM_EMAIL
+        sync: false
+      - key: PERMITFLOW_BACKUP_INTERVAL_HOURS
+        value: "24"
+      - key: PERMITFLOW_BACKUP_S3_BUCKET
+        sync: false
+      - key: PERMITFLOW_BACKUP_S3_REGION
+        sync: false
+      - key: PERMITFLOW_BACKUP_S3_ENDPOINT
+        sync: false
+      - key: PERMITFLOW_BACKUP_S3_PREFIX
+        value: permitflow
+      - key: PERMITFLOW_BACKUP_S3_RETENTION_DAYS
+        value: "30"
+      - key: PERMITFLOW_BACKUP_RETENTION_DAYS
+        value: "14"
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
